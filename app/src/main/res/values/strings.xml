@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Exchanging</string>
+    <string name="main_greeting">Hello Android!</string>
+    <string name="conversion_title">Converter recursos</string>
+    <string name="conversion_origin">Moeda de origem</string>
+    <string name="conversion_destination">Moeda de destino</string>
+    <string name="conversion_amount">Valor na moeda de origem</string>
+    <string name="conversion_submit">Converter</string>
 </resources>
