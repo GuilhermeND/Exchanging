@@ -1,0 +1,11 @@
+# Cache e saídas de compilação do Gradle
+.gradle/
+build/
+
+# Configurações locais do Android Studio e do SDK
+/.idea/
+*.iml
+/local.properties
+
+# Metadados do macOS
+.DS_Store
