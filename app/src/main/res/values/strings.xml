@@ -3,9 +3,14 @@
     <string name="saldo_em_reais">Saldo em reais</string>
     <string name="saldo_inicial_em_reais">R$ 0,00</string>
     <string name="depositar">Depositar reais</string>
+    <string name="valor_deposito">Valor em reais</string>
+    <string name="confirmar_deposito">Depositar</string>
+    <string name="deposito_valor_invalido">Digite um valor maior que zero.</string>
+    <string name="deposito_casas_decimais">Use até %1$d casas decimais.</string>
+    <string name="deposito_falhou">Não deu para salvar o depósito. Tente de novo.</string>
     <string name="listar_recursos">Listar recursos</string>
     <string name="voltar">Voltar</string>
-    <string name="recurso_com_saldo_inicial">%1$s (%2$s) · %3$s</string>
+    <string name="recurso_com_saldo">%1$s (%2$s) · %3$s</string>
     <string name="moeda_real">Real</string>
     <string name="moeda_dolar">Dólar</string>
     <string name="moeda_euro">Euro</string>
@@ -16,4 +21,11 @@
     <string name="conversion_destination">Moeda de destino</string>
     <string name="conversion_amount">Valor na moeda de origem</string>
     <string name="conversion_submit">Converter</string>
+    <string-array name="moedas_conversao" translatable="false">
+        <item>BRL</item>
+        <item>USD</item>
+        <item>EUR</item>
+        <item>BTC</item>
+        <item>ETH</item>
+    </string-array>
 </resources>

@@ -13,9 +13,17 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Exchanging">
         <activity
+            android:name=".DepositoActivity"
+            android:exported="false"
+            android:label="@string/depositar" />
+        <activity
             android:name=".ListaRecursosActivity"
             android:exported="false"
             android:label="@string/listar_recursos" />
+        <activity
+            android:name=".ConversaoActivity"
+            android:exported="false"
+            android:label="@string/conversion_title" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
