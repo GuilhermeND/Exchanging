@@ -1,8 +1,10 @@
 package com.example.exchanging
 
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.widget.Button
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
@@ -17,6 +19,10 @@ class MainActivity : Activity() {
             )
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             insets
+        }
+
+        findViewById<Button>(R.id.botao_listar).setOnClickListener {
+            startActivity(Intent(this, ListaRecursosActivity::class.java))
         }
     }
 }

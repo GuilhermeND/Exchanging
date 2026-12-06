@@ -3,22 +3,18 @@ package com.example.exchanging.exchange
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
-import android.view.inputmethod.InputMethodManager
-import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ProgressBar
 import android.widget.Spinner
 import android.widget.TextView
-import androidx.core.widget.doAfterTextChanged
 import com.example.exchanging.R
 import java.io.IOException
 import java.math.BigDecimal
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-
 
 fun conversionScreen(
     context: Context,
@@ -46,54 +42,46 @@ fun conversionScreen(
         progress.visibility = if (loading) View.VISIBLE else View.GONE
     }
 
-    amountField.doAfterTextChanged { feedback.text = "" }
-    val clearFeedback = object : AdapterView.OnItemSelectedListener {
-        override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
-            feedback.text = ""
-        }
-
-        override fun onNothingSelected(parent: AdapterView<*>) = Unit
-    }
-    origin.onItemSelectedListener = clearFeedback
-    destination.onItemSelectedListener = clearFeedback
     var conversion: Job? = null
     convert.setOnClickListener {
         val from = currencies[origin.selectedItemPosition]
         val to = currencies[destination.selectedItemPosition]
         val amount = amountField.text.toString().trim().replace(',', '.').toBigDecimalOrNull()
+        if (amount == null || amount.signum() <= 0) {
+            feedback.text = "Digite um valor maior que zero."
+            return@setOnClickListener
+        }
+
         val error = when {
             from == to -> "Escolha moedas diferentes."
-            amount == null || amount.signum() <= 0 -> "Informe um valor maior que zero."
             amount.stripTrailingZeros().scale() > from.decimalPlaces ->
-                "O valor ultrapassa as casas decimais da moeda de origem."
+                "Use até ${from.decimalPlaces} casas decimais."
             else -> null
         }
-        feedback.text = error.orEmpty()
-        if (error != null || amount == null) return@setOnClickListener
+        if (error != null) {
+            feedback.text = error
+            return@setOnClickListener
+        }
 
-        context.getSystemService(InputMethodManager::class.java)
-            ?.hideSoftInputFromWindow(amountField.windowToken, 0)
-        amountField.clearFocus()
+        feedback.text = ""
         setLoading(true)
         conversion = scope.launch {
             try {
-                val insufficient = "Saldo insuficiente em ${from.name}."
+                val insufficient = "Você não tem saldo suficiente em ${from.name}."
                 if (readBalance(from) < amount) {
                     feedback.text = insufficient
                     return@launch
                 }
+
                 val credit = converter.convert(from, to, amount)
                 feedback.text = if (confirmConversion(from, to, amount, credit)) {
-                    "Valor convertido: ${credit.toPlainString().replace('.', ',')} ${to.name}"
+                    val valorFormatado = credit.toPlainString().replace('.', ',')
+                    "Você recebeu $valorFormatado ${to.name}."
                 } else {
                     insufficient
                 }
-            } catch (failure: QuoteException) {
-                feedback.text = failure.message
-            } catch (failure: IllegalArgumentException) {
-                feedback.text = failure.message
             } catch (_: IOException) {
-                feedback.text = "Não foi possível acessar a carteira. Tente novamente."
+                feedback.text = "Não deu para converter agora. Tente de novo."
             } finally {
                 setLoading(false)
             }

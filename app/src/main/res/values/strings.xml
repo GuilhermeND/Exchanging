@@ -1,6 +1,16 @@
 <resources>
     <string name="app_name">Exchanging</string>
-    <string name="main_greeting">Hello Android!</string>
+    <string name="saldo_em_reais">Saldo em reais</string>
+    <string name="saldo_inicial_em_reais">R$ 0,00</string>
+    <string name="depositar">Depositar reais</string>
+    <string name="listar_recursos">Listar recursos</string>
+    <string name="voltar">Voltar</string>
+    <string name="recurso_com_saldo_inicial">%1$s (%2$s) · %3$s</string>
+    <string name="moeda_real">Real</string>
+    <string name="moeda_dolar">Dólar</string>
+    <string name="moeda_euro">Euro</string>
+    <string name="moeda_bitcoin">Bitcoin</string>
+    <string name="moeda_ethereum">Ethereum</string>
     <string name="conversion_title">Converter recursos</string>
     <string name="conversion_origin">Moeda de origem</string>
     <string name="conversion_destination">Moeda de destino</string>

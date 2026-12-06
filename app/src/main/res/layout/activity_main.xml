@@ -4,9 +4,42 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="@string/main_greeting" />
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/saldo_em_reais" />
+
+        <TextView
+            android:id="@+id/saldo_em_reais"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="@string/saldo_inicial_em_reais"
+            android:textSize="24sp" />
+
+        <Button
+            android:id="@+id/botao_depositar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/depositar" />
+
+        <Button
+            android:id="@+id/botao_listar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/listar_recursos" />
+
+        <Button
+            android:id="@+id/botao_converter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/conversion_title" />
+    </LinearLayout>
 
 </FrameLayout>
