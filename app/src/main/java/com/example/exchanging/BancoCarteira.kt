@@ -36,4 +36,22 @@ class BancoCarteira(context: Context) : SQLiteOpenHelper(context, "carteira.db",
             replaceOrThrow("saldos", null, dados)
         }
     }
+
+    fun converter(origem: Currency, destino: Currency, valorOrigem: BigDecimal, valorDestino: BigDecimal): Boolean {
+        return writableDatabase.transaction {
+            val saldos = consultarSaldos()
+            val saldoOrigem = saldos[origem.name] ?: BigDecimal.ZERO
+            if (saldoOrigem < valorOrigem) return@transaction false
+
+            val saldoDestino = saldos[destino.name] ?: BigDecimal.ZERO
+            listOf(origem to saldoOrigem - valorOrigem, destino to saldoDestino + valorDestino).forEach { (moeda, valor) ->
+                val dados = ContentValues().apply {
+                    put("moeda", moeda.name)
+                    put("valor", valor.toPlainString())
+                }
+                replaceOrThrow("saldos", null, dados)
+            }
+            true
+        }
+    }
 }
